@@ -1,0 +1,23 @@
+# Bounded, Weibull-regime laws: M_theta ~ theta^alpha, Gamma(alpha,1) rescaled limit, PPP critical regime.
+seed: 20260101
+dists: [beta_2_5, uniform_0_1, weibull_k3]
+
+# Fig 3: regime scan.  theta_n is solved so that M_{theta_n}/n = r exactly.
+regime_scan:
+  n_list: [1000, 10000, 100000, 1000000]
+  reps:   {1000: 400, 10000: 150, 100000: 40, 1000000: 24}
+  r_grid: [0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0, 300.0, 1000.0]
+  ppp:    {r_min: 0.03, t_cap_points: 200000, max_elems: 40000000}
+
+# Fig 5: theta*(sup - X_theta) -> Gamma(alpha,1)
+gamma_limit:
+  thetas: [2, 5, 10, 20, 50, 100, 200, 500, 1000]
+  n_draws: 200000
+  hist_thetas: [5, 20, 100]
+
+# Fig 6: three regimes for Beta(2,5)
+regimes_demo:
+  dist: beta_2_5
+  n: 10000
+  reps: 600
+  r_values: [0.01, 1.0, 300.0]

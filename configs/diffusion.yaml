@@ -1,0 +1,15 @@
+# 2-D bimodal VP-diffusion toy: SNIS vs adaptive SMC tempering for reward tilts exp(theta^T x).
+seed: 20260103
+gmm:
+  means: [[-2.0, -1.0], [2.0, 1.0]]
+  weights: [0.7, 0.3]
+  sigma: 0.5
+train: {steps: 4000, batch: 1024, lr: 0.002, hidden: 128}
+sampler: {steps: 300, t_min: 0.001}
+n: 2000
+reps: 8
+n_ref: 5000
+thetas: [0.0, 0.25, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0]   # tilt = theta * e_1
+smc: {ess_target: 0.5, n_moves: 5, step: 0.02, score_t: 0.02}
+scatter_theta: 3.0
+ablation: {theta: 5.0, n_moves_long: 20}

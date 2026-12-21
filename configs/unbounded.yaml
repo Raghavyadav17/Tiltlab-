@@ -1,0 +1,30 @@
+# Unbounded light-tailed laws + the heavy-tailed OUT-OF-SCOPE control (pareto_2).
+seed: 20260102
+dists: [gaussian_1d, exp_5, gaussian_d]
+control: [pareto_2]
+
+# Fig 4: regime scan (same protocol as bounded.yaml)
+regime_scan:
+  n_list: [1000, 10000, 100000]
+  reps:   {1000: 400, 10000: 150, 100000: 40}
+  r_grid: [0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0, 300.0, 1000.0]
+
+# Fig 2: n/ESS versus exact M_theta (all laws, bounded included)
+ess_check:
+  n: 10000
+  reps: 100
+  log10_M: [0.15, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 6.0]
+
+# Fig 7 + tables: head-to-head benchmark (all seven laws)
+benchmark:
+  n: 10000
+  reps: 30
+  n_ref: 100000
+  r_grid: [0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0, 300.0, 1000.0]
+  table_ratios: [0.01, 1.0, 100.0]
+
+# theta beyond the finite-M range (theta >= theta_M_max => M = inf) for Exp(5) and Pareto(2)
+beyond_finite_M:
+  fractions_of_theta_M_max: [0.5, 1.0, 1.25, 1.5, 1.75]
+  n_list: [1000, 10000, 100000]
+  reps: 60
