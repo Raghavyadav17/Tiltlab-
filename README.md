@@ -1,6 +1,6 @@
 # TiltLab
 
-Scratch reproduction and finite-sample checks for Iyer et al. (2026), *Fundamental Limits for Weighted Empirical Approximations of Exponentially Tilted Distributions* (AISTATS 2026, PMLR 300) — [PDF](paper/iyer26a.pdf)[cite: 2].
+Scratch reproduction and finite-sample checks for Iyer et al. (2026), *Fundamental Limits for Weighted Empirical Approximations of Exponentially Tilted Distributions* (AISTATS 2026, PMLR 300) — [PDF](paper/iyer26a.pdf)
 
 ## What I checked
 - **Bounded laws** (`Beta(2,5)`, `Uniform(0,1)`, reversed `Weibull(k=3)`): $\theta_n$ slopes match $1/\alpha$, Theorem 4's constant matches, and top-1 weight / `ESS * M_θ / n` collapse across $n \in [10^3, 10^6]$ against the Poisson-random-measure curve. Rescaled errors converge to $\text{Gamma}(\alpha, 1)$.
